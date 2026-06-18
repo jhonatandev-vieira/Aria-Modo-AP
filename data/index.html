@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ARIA Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="app">
+
+  <!-- SCREEN 1 -->
+  <section class="screen active" id="screen1">
+    <div class="top-brand">
+      <h1 class="logo">ARIA</h1>
+    </div>
+    <div class="hero-image">
+      <div class="hero-glow"></div>
+    </div>
+    <div class="content">
+      <div class="device-status">
+        <span class="status-dot"></span>
+        <span>Dispositivo pronto para configuração</span>
+      </div>
+    </div>
+    <button class="btn-primary" id="startBtn">
+      INICIAR CONFIGURAÇÃO
+    </button>
+    <div class="footer-brand">
+      <div class="footer-line"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 -->
+  <section class="screen" id="screen2">
+    <div class="screen-header">
+      <button class="back-btn" id="backWifi">
+        <!-- chevron left -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="steps">
+        <div class="step active"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+      </div>
+    </div>
+    <div class="screen-title">
+      <h2>Redes Wi-Fi</h2>
+      <p>Selecione uma rede disponível</p>
+    </div>
+    <div class="wifi-list" id="wifiList"></div>
+  </section>
+
+  <!-- SCREEN 3 -->
+  <section class="screen" id="screen3">
+    <div class="screen-header">
+      <button class="back-btn" id="backPassword">
+        <!-- chevron left -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="steps">
+        <div class="step"></div>
+        <div class="step active"></div>
+        <div class="step"></div>
+      </div>
+    </div>
+    <div class="screen-title">
+      <h2>Senha da Rede</h2>
+      <div id="selectedWifi"></div>
+    </div>
+    <div class="form">
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Digite a senha da rede">
+        <button class="show-password" id="togglePassword">
+          <!-- eye icon -->
+          <svg id="iconEye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <!-- eye-slash icon (hidden by default) -->
+          <svg id="iconEyeSlash" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="error" id="error">Digite a senha da rede</div>
+      <button class="btn-primary" id="connectBtn">CONECTAR CONTROLADOR</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 -->
+  <section class="screen" id="screen4">
+    <div class="loading-container">
+      <div class="loader"></div>
+      <h2>Conectando...</h2>
+      <p>Validando rede e iniciando monitoramento remoto</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 -->
+  <section class="screen" id="screen5">
+    <div class="success-container">
+      <div class="success-circle">
+        <!-- check icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>Controlador Online</h2>
+      <p id="successText">Configuração realizada com sucesso</p>
+      <button class="finish-btn" id="finishBtn">FINALIZAR</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="global-footer">
+  <div class="footer-left">
+    <span class="footer-logo">ARIA</span>
+    <span class="footer-divider"></span>
+  </div>
+  <div class="footer-right">
+    <span>Inovação Que Refrigera</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
